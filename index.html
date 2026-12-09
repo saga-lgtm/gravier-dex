@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="it">
+  <title>GRAVIER DEX</title>
+  <link rel="icon" type="image/png" href="logo.png">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bestiario</title>
+<style>
+  body { background: #121216; color: #f0f0f5; font-family: sans-serif; padding: 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
+  .logo-box { max-width: 400px; height: 90px; margin: 0 auto 20px; border: 2px dashed #e0a96d; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #e0a96d; font-weight: bold; }
+  select, button { background: #1e1e26; color: #fff; border: 1px solid #444; padding: 10px 15px; border-radius: 8px; margin: 5px; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 20px; margin-top: 30px; }
+  .card { background: #1e1e26; padding: 12px; border-radius: 12px; border: 1px solid #333; cursor: pointer; }
+  .box { position: relative; width: 100%; aspect-ratio: 1/1; border-radius: 8px; overflow: hidden; margin-bottom: 10px; background: #2a2a35; }
+  .box img.under { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .box img.mask-saved { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+  canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; z-index: 2; }
+  .hidden { display: none !important; }
+  .pack { display: flex; gap: 25px; background: #1e1e26; padding: 20px; border-radius: 14px; margin-top: 20px; text-align: left; }
+  @media (max-width: 700px) { .pack { flex-direction: column; } }
+  .deck { flex: .deck { flex: 1.2; text-align: center; overflow: hidden; }
+  .deck-stage { min-height: 360px; display: flex; align-items: center; justify-content: center; padding: 10px; }
+  #artImg {
+    max-width: 100%; max-height: 450px; width: auto; height: auto;
+    border: 3px solid #e0a96d; border-radius: 12px; cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .slide-out-left { transform: translateX(-70px) rotate(-5deg); opacity: 0; }
+  .slide-out-right { transform: translateX(70px) rotate(5deg); opacity: 0; }
+  .info { flex: 1; background: #16161d; padding: 20px; border-radius: 12px; }
+  .btn-link { display: inline-block; background: #e0a96d; color: #000; padding: 8px 14px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+  
+   .zoom-modal {
+    position: fixed !important; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(12, 12, 16, 0.82); backdrop-filter: blur(5px);
+    z-index: 9999; display: flex !important; align-items: center; justify-content: center;
+    padding: 20px; cursor: pointer;
+  }
+  .zoom-modal.hidden {
+    display: none !important;
+  }
+  .zoom-box {
+    position: relative; background: #1e1e26; padding: 12px;
+    border-radius: 14px; border: 2px solid #e0a96d;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.85); cursor: default;
+  }
+  .zoom-box img {
+    max-width: 65vw; max-height: 65vh; display: block;
+    border-radius: 8px; object-fit: contain;
+  }
+  .zoom-close {
+    position: absolute; top: -14px; right: -14px;
+    background: #e0a96d; color: #121216; border: none;
+    width: 32px; height: 32px; border-radius: 50%;
+    font-weight: bold; font-size: 1rem; cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+   .card.locked {
+    cursor: not-allowed;
+    opacity: 0.4;
+    border: 1px dashed #555;
+    background: #16161b;
+  }
+  .card.locked:hover {
+    transform: none;
+    border-color: #555;
+  }
+  .card.locked img {
+    filter: grayscale(100%) contrast(80%);
+  }
+
+  @media (max-width: 1160px) {
+    .side-decor { display: none !important; }
+  }
+  @media (max-width: 750px) {
+    #progressBox { position: static !important; display: inline-block; margin-top: 8px; }
+  }
+
+</style>
+</head>
+<body>
+    <body style="position:relative;">
+  <div class="side-decor" style="position:absolute; top:0; bottom:0; left:calc((1000px - 100vw) / 2); width:calc((100vw - 1020px) / 2); background:url('latosx.png') left top repeat-y; background-size:100% auto; pointer-events:none; z-index:50;"></div>
+  <div class="side-decor" style="position:absolute; top:0; bottom:0; right:calc((1000px - 100vw) / 2); width:calc((100vw - 1020px) / 2); background:url('latodx.png') right top repeat-y; background-size:100% auto; pointer-events:none; z-index:50;"></div>
+
+
+
+
+
+
+       <div style="position: relative; max-width: 900px; margin: 0 auto 25px; text-align: center;">
+    <img src="logosito.png" alt="GRAVIER DEX" style="width: 100%; max-width: 900px; height: auto; display: inline-block; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.65));">
+       <div id="progressBox" style="position: absolute; right: 0px; bottom: -10px; background: rgba(30, 30, 38, 0.85); border: 1px solid #383846; border-radius: 10px; padding: 6px 14px; font-size: 0.85rem; color: #ccc; backdrop-filter: blur(4px); box-shadow: 0 4px 12px rgba(0,0,0,0.5);"></div>
+
+  </div>
+
+
+    <div style="position:fixed; top:16px; right:16px; z-index:900; text-align:right;">
+    <button onclick="toggleMenu()" title="Menu e Filtri" style="background:rgba(30,30,38,0.88); backdrop-filter:blur(6px); color:#e0a96d; border:1px solid #444; width:42px; height:42px; border-radius:10px; font-size:1.2rem; padding:0; margin:0; box-shadow:0 4px 12px rgba(0,0,0,0.4);">☰</button>
+        <div id="sideMenu" class="hidden" style="margin-top:8px; background:#1e1e26; border:1px solid #444; border-radius:12px; padding:14px; box-shadow:0 12px 30px rgba(0,0,0,0.8); min-width:220px; text-align:left;">
+      <small style="color:#888; display:block; margin-bottom:6px; font-weight:bold;">FILTRA PER ARTISTA</small>
+      <select id="artistSelect" onchange="showArtist(this.value); toggleMenu(false);" style="width:100%; margin:0 0 12px 0;">
+        <option value="">Tutti gli artisti...</option>
+      </select>
+      <hr style="border:none; border-top:1px solid #333; margin:0 0 12px 0;">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSedYCW5eTly5Zwun9jF6PhD7hKJXXE9-XPtqP26ZVNGZCq5Wg/viewform?usp=publish-editor" target="_blank" onclick="toggleMenu(false);" style="display:block; text-align:center; background:#e0a96d; color:#121216; text-decoration:none; font-weight:bold; padding:9px 12px; border-radius:8px; margin-bottom:10px; font-size:0.9rem;">🎨 Partecipa al progetto</a>
+      <button onclick="resetAll(); toggleMenu(false);" style="width:100%; margin:0; color:#ff6b6b; border-color:#4a252a;">🔄 Reset Graviericone</button>
+    </div>
+
+  </div>
+
+  <div id="homeView"><div class="grid" id="grid"></div></div>
+  <div id="detailView" class="hidden">
+    <button onclick="goHome()">⬅ Torna indietro</button>
+    <h1 id="mName" style="color:#e0a96d; margin-top:15px;"></h1>
+    <p id="mDesc" style="color:#aaa; margin-top:8px;"></p>
+    <div class="pack">
+      <div class="deck">
+        <div class="deck-stage">
+          <img id="artImg" src="" onclick="nextArt()" title="Clicca per scorrere">
+        </div>
+         <div style="margin-top:10px;">
+          <button onclick="prevArt()">◀</button>
+          <span id="counter" style="margin:0 10px;"></span>
+          <button onclick="nextArt()">▶</button>
+          <button onclick="openZoom()" title="Ingrandisci disegno">🔍 Zoom</button>
+        </div>
+      </div>
+      <div class="info">
+        <small style="color:#888;">DISEGNATO DA</small>
+        <h2 id="aName" style="color:#e0a96d; margin:5px 0 10px;"></h2>
+        <p id="aBio" style="color:#ccc;"></p>
+        <a id="aLink" href="#" target="_blank" class="btn-link">Profilo Artista</a>
+      </div>
+    </div>
+  </div>
+  <div id="artistView" class="hidden">
+    <button onclick="goHome()">⬅ Torna indietro</button>
+    <h1 id="gTitle" style="color:#e0a96d; margin:15px 0;"></h1>
+    <div class="grid" id="aGrid"></div>
+  </div>
+    <footer style="margin-top: 50px; padding: 25px 15px 40px; border-top: 1px solid #25252e; color: #777; font-size: 0.85rem; text-align: center;">
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="margin-bottom: 18px; background: #1e1e26; border: 1px solid #383846; color: #e0a96d; padding: 8px 18px; border-radius: 20px; font-size: 0.85rem;">⬆ Torna su</button>
+    <p style="margin: 0; line-height: 1.6;">
+      <strong style="color: #aaa;">GRAVIER DEX</strong> — Progetto della community di <a href="https://www.youtube.com/watch?v=-6AT9uKCo4I&t=989s" target="_blank" style="color: #5dade2; text-decoration: none;">Gravier</a> creato da <a href="https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" target="_blank" style="color: #e0a96d; text-decoration: none;">u/popc.horn</a><br>
+   
+    </p>
+  </footer>
+
+   <div id="zoomModal" class="hidden" onclick="closeZoom()" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(12,12,16,0.82); backdrop-filter:blur(5px); z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px; cursor:pointer; perspective:1000px;">
+    <div id="zoomCard" onclick="event.stopPropagation()" style="position:relative; background:#1e1e26; padding:12px; border-radius:14px; border:3px solid #e0a96d; box-shadow:0 25px 60px rgba(0,0,0,0.9); cursor:grab; transform-style:preserve-3d; transition:transform 0.15s ease-out;">
+      <button onclick="closeZoom()" title="Chiudi" style="position:absolute; top:-14px; right:-14px; background:#e0a96d; color:#121216; border:none; width:32px; height:32px; border-radius:50%; font-weight:bold; font-size:1rem; cursor:pointer; z-index:10; box-shadow:0 4px 10px rgba(0,0,0,0.5);">✕</button>
+      <div style="position:relative; overflow:hidden; border-radius:8px;">
+        <img id="zoomImg" src="" alt="Disegno ingrandito" style="max-width:65vw; max-height:65vh; display:block; object-fit:contain; pointer-events:none;">
+        <div id="zoomGlare" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; opacity:0; transition:opacity 0.2s; mix-blend-mode:overlay;"></div>
+      </div>
+    </div>
+  </div>
+
+
+<script src="mostri.js"></script>
+<script>
+let prog = JSON.parse(localStorage.getItem('bProg') || '{}'), curM = null, curI = 0;
+function init() {
+  const sel = document.getElementById('artistSelect'), set = new Set();
+  data.forEach(m => m.arts.forEach(a => set.add(a.artist)));
+  set.forEach(a => { const o = document.createElement('option'); o.value = o.textContent = a; sel.appendChild(o); });
+  drawGrid();
+}
+function drawGrid() {
+  const g = document.getElementById('grid'); g.innerHTML = '';
+    const totalWithArt = data.filter(m => m.arts && m.arts.length > 0).length;
+  const unlockedCount = data.filter(m => m.arts && m.arts.length > 0 && prog[m.id] && prog[m.id].done).length;
+  const pBox = document.getElementById('progressBox');
+  if (pBox) pBox.innerHTML = 'Grattati: <b style="color:#e0a96d;">' + unlockedCount + ' / ' + totalWithArt + '</b> &nbsp;•&nbsp; Scoperti: <b style="color:#5dade2;">' + totalWithArt + ' / ' + data.length + '</b>';
+
+  data.forEach(m => {
+    const hasArt = m.arts && m.arts.length > 0;
+    const c = document.createElement('div');
+
+    // Se NON ci sono ancora disegni, mostra l'icona in grigio e bloccata
+        if (!hasArt) {
+      c.className = 'card';
+      c.style.cssText = 'cursor: not-allowed; opacity: 0.65; border: 1px dashed #666; background: #262630;';
+      c.title = 'In attesa di illustrazioni!';
+      c.innerHTML = '<div class="box"><img src="' + m.icon + '" class="under" style="filter: grayscale(100%) brightness(135%) contrast(85%);"></div><b>' + m.name + '</b>';
+      g.appendChild(c);
+      return;
+    }
+
+
+
+       const p = prog[m.id], done = p && p.done;
+        const maxIdx = (p && p.maxSeenIdx !== undefined) ? p.maxSeenIdx : (done ? 0 : -1);
+    const unseenCount = (m.arts.length - 1) - maxIdx;
+    const hasNew = done && (unseenCount > 0);
+    const diff = unseenCount;
+
+
+    const underImg = (done && m.arts[p.idx]) ? m.arts[p.idx].img : m.arts[0].img;
+    c.className = 'card';
+    c.style.position = 'relative';
+    if (hasNew) c.style.borderColor = '#ff4757';
+
+    const badgeHtml = hasNew
+      ? '<span style="position:absolute; top:-8px; right:-8px; background:#ff4757; color:#fff; font-size:0.75rem; font-weight:bold; padding:3px 8px; border-radius:12px; z-index:10; box-shadow:0 3px 8px rgba(0,0,0,0.6);">+' + diff + ' NEW</span>'
+      : '';
+
+    c.innerHTML = badgeHtml + '<div class="box"><img src="' + underImg + '" class="under"><canvas id="cv-' + m.id + '"></canvas></div><b>' + m.name + '</b>';
+    if (done) c.onclick = () => openM(m.id);
+    g.appendChild(c);
+    makeScratch(m.id, m.icon, done, p ? p.pts : null);
+  });
+}
+
+
+function makeScratch(id, iconUrl, isDone, savedPts) {
+  const cv = document.getElementById('cv-' + id), ctx = cv.getContext('2d');
+  cv.width = cv.height = 150;
+  if (isDone) cv.style.pointerEvents = 'none';
+  ctx.fillStyle = '#3a3a48'; ctx.fillRect(0, 0, 150, 150);
+  const img = new Image();
+  img.onload = () => {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(img, 0, 0, 150, 150);
+    if (isDone && savedPts) {
+      savedPts.forEach(pt => eraseSpot(ctx, pt[0], pt[1], pt[2]));
+    }
+  };
+  img.src = iconUrl;
+
+    let draw = false, ok = isDone, pts = [], cells = new Set();
+  const scratch = (x, y) => {
+    if (ok) return;
+    const rx = Math.round(x), ry = Math.round(y);
+    const seed = Math.random();
+    eraseSpot(ctx, rx, ry, seed);
+
+    if (!pts.some(p => Math.hypot(p[0] - rx, p[1] - ry) < 6)) {
+      pts.push([rx, ry, Number(seed.toFixed(2))]);
+    }
+
+    const cx = Math.floor(rx / 15), cy = Math.floor(ry / 15);
+    if (cx >= 0 && cx < 10 && cy >= 0 && cy < 10) cells.add(cx + ',' + cy);
+
+    if (cells.size >= 82 && !ok) {
+      ok = true;
+             prog[id] = { done: true, idx: 0, pts: pts, maxSeenIdx: 0 };
+      localStorage.setItem('bProg', JSON.stringify(prog));
+
+
+      openM(id);
+    }
+  };
+
+
+  const pos = e => { const r = cv.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: (t.clientX - r.left) * 150 / r.width, y: (t.clientY - r.top) * 150 / r.height }; };
+  cv.onmousedown = () => draw = true; cv.onmouseup = () => draw = false;
+  cv.onmousemove = e => { if (draw) { const p = pos(e); scratch(p.x, p.y); } };
+  cv.ontouchstart = e => { draw = true; const p = pos(e); scratch(p.x, p.y); };
+  cv.ontouchend = () => draw = false;
+  cv.ontouchmove = e => { e.preventDefault(); if (draw) { const p = pos(e); scratch(p.x, p.y); } };
+}
+function eraseSpot(ctx, x, y, seed) {
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath(); ctx.arc(x, y, 13, 0, 7); ctx.fill();
+  for(let k=0; k<4; k++) {
+    const s1 = Math.sin(seed * 99 + k) * 11;
+    const s2 = Math.cos(seed * 77 + k) * 11;
+    ctx.beginPath(); ctx.arc(x + s1, y + s2, (k % 3) + 1.5, 0, 7); ctx.fill();
+  }
+}
+function openM(id) {
+  curM = data.find(m => m.id === id);
+  curI = (prog[id] && prog[id].idx < curM.arts.length) ? prog[id].idx : 0;
+  document.getElementById('mName').textContent = curM.name;
+  document.getElementById('mDesc').textContent = curM.desc;
+  updateArt();
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('artistView').classList.add('hidden');
+  document.getElementById('detailView').classList.remove('hidden');
+}
+function updateArt() {
+  const a = curM.arts[curI];
+  document.getElementById('artImg').src = a.img;
+  document.getElementById('counter').textContent = (curI + 1) + ' / ' + curM.arts.length;
+  document.getElementById('aName').textContent = a.artist;
+  document.getElementById('aBio').textContent = a.bio;
+  document.getElementById('aLink').href = a.link;
+    const oldPts = prog[curM.id] ? prog[curM.id].pts : null;
+  const prevMax = (prog[curM.id] && prog[curM.id].maxSeenIdx !== undefined) ? prog[curM.id].maxSeenIdx : 0;
+  const newMax = Math.max(prevMax, curI);
+  prog[curM.id] = { done: true, idx: curI, pts: oldPts, maxSeenIdx: newMax };
+  localStorage.setItem('bProg', JSON.stringify(prog));
+
+
+}
+function animateCard(direction, callback) {
+  const img = document.getElementById('artImg');
+  const outClass = direction === 'next' ? 'slide-out-left' : 'slide-out-right';
+  const inStart = direction === 'next' ? 'translateX(70px) rotate(5deg)' : 'translateX(-70px) rotate(-5deg)';
+  
+  img.classList.add(outClass);
+  setTimeout(() => {
+    callback();
+    img.style.transition = 'none';
+    img.style.transform = inStart;
+    img.classList.remove(outClass);
+    void img.offsetWidth;
+    img.style.transition = 'transform 0.25s ease, opacity 0.25s ease';
+    img.style.transform = 'translateX(0) rotate(0deg)';
+  }, 200);
+}
+function nextArt() { animateCard('next', () => { curI = (curI + 1) % curM.arts.length; updateArt(); }); }
+function prevArt() { animateCard('prev', () => { curI = (curI - 1 + curM.arts.length) % curM.arts.length; updateArt(); }); }
+function showArtist(name) {
+  if (!name) return;
+  document.getElementById('gTitle').textContent = 'Opere di ' + name;
+  const g = document.getElementById('aGrid'); g.innerHTML = '';
+  data.forEach(m => m.arts.forEach((a, i) => {
+    if (a.artist === name) {
+      const d = document.createElement('div'); d.className = 'card';
+      d.innerHTML = '<div class="box"><img src="' + a.img + '" class="under"></div><b>' + m.name + '</b>';
+      d.onclick = () => { const oldPts = prog[m.id] ? prog[m.id].pts : null; prog[m.id] = { done: true, idx: i, pts: oldPts }; localStorage.setItem('bProg', JSON.stringify(prog)); openM(m.id); };
+      g.appendChild(d);
+    }
+  }));
+  document.getElementById('homeView').classList.add('hidden');
+  document.getElementById('detailView').classList.add('hidden');
+  document.getElementById('artistView').classList.remove('hidden');
+}
+function goHome() {
+  document.getElementById('artistSelect').value = '';
+  document.getElementById('detailView').classList.add('hidden');
+  document.getElementById('artistView').classList.add('hidden');
+  document.getElementById('homeView').classList.remove('hidden');
+  drawGrid();
+}
+function resetAll() { localStorage.removeItem('bProg'); prog = {}; goHome(); }
+init();
+function openZoom() {
+  document.getElementById('zoomImg').src = document.getElementById('artImg').src;
+  document.getElementById('zoomModal').classList.remove('hidden');
+}
+function closeZoom() {
+  document.getElementById('zoomModal').classList.add('hidden');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeZoom(); });
+const zModal = document.getElementById('zoomModal');
+const zCard = document.getElementById('zoomCard');
+const zGlare = document.getElementById('zoomGlare');
+
+function tiltCard(clientX, clientY) {
+  const rect = zCard.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+
+  // Il raggio sensibile si estende anche 80px oltre i bordi della carta
+  const halfW = (rect.width / 2) + 80;
+  const halfH = (rect.height / 2) + 80;
+
+  // Limita il valore tra -1 e +1 così non ruota mai eccessivamente
+  const normX = Math.max(-1, Math.min(1, (clientX - centerX) / halfW));
+  const normY = Math.max(-1, Math.min(1, (clientY - centerY) / halfH));
+
+  const rotateX = normY * -18;
+  const rotateY = normX * 18;
+
+  zCard.style.transition = 'transform 0.06s ease-out';
+  zCard.style.transform = 'rotateX(' + rotateX.toFixed(1) + 'deg) rotateY(' + rotateY.toFixed(1) + 'deg) scale(1.03)';
+
+  // Riflesso luminoso proporzionale all'inclinazione
+  const px = (normX + 1) * 50;
+  const py = (normY + 1) * 50;
+  zGlare.style.opacity = '0.55';
+  zGlare.style.background = 'radial-gradient(circle at ' + px + '% ' + py + '%, rgba(255,255,255,0.85), transparent 65%)';
+}
+
+function resetTilt() {
+  zCard.style.transition = 'transform 0.45s ease-out';
+  zCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+  zGlare.style.opacity = '0';
+}
+
+zModal.onmousemove = (e) => tiltCard(e.clientX, e.clientY);
+zModal.onmouseleave = resetTilt;
+zModal.ontouchmove = (e) => { e.preventDefault(); tiltCard(e.touches[0].clientX, e.touches[0].clientY); };
+zModal.ontouchend = resetTilt;
+function toggleMenu(forceState) {
+  const menu = document.getElementById('sideMenu');
+  if (forceState === false) menu.classList.add('hidden');
+  else menu.classList.toggle('hidden');
+}
+document.addEventListener('click', e => {
+  const menu = document.getElementById('sideMenu');
+  if (menu && !menu.classList.contains('hidden') && !e.target.closest('#sideMenu') && !e.target.closest('button[onclick="toggleMenu()"]')) {
+    menu.classList.add('hidden');
+  }
+});
+
+
+</script>
+</body>
+</html>
