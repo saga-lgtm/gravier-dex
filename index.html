@@ -9,7 +9,9 @@
   body { background: #121216; color: #f0f0f5; font-family: sans-serif; padding: 14px; max-width: 1000px; margin: 0 auto; text-align: center; }
   .logo-box { max-width: 400px; height: 90px; margin: 0 auto 20px; border: 2px dashed #e0a96d; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #e0a96d; font-size: 1.5rem; font-weight: bold; }
   select, button { background: #1e1e26; color: #fff; border: 1px solid #444; padding: 10px 15px; border-radius: 8px; margin: 5px; cursor: pointer; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 12px; margin-top: 25px; }
+   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 12px; margin-top: 25px; }
+  @media screen and (max-width: 768px) { .grid { padding-left: 38px !important; padding-right: 38px !important; grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; } }
+
   .card { background: #1e1e26; padding: 10px; border-radius: 12px; border: 1px solid #333; cursor: pointer; }
   .box { position: relative; width: 100%; aspect-ratio: 1/1; border-radius: 8px; overflow: hidden; margin-bottom: 10px; background: #2a2a35; }
 
