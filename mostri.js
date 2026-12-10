@@ -6,7 +6,8 @@ const mostriPronti = [
     icon: "1 Gotobrop.jpg",
     desc: "Mostro Fruttolotl",
     arts: [
-      {  img: "IMG_1834.jpeg",  artist: "popc.horn",  bio: "",  link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ=="  }
+      {  img: "IMG_1834.jpeg",  artist: "popc.horn",  bio: "",  link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ=="  },
+	  {  img: "1 Gotobrop.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
   
@@ -16,7 +17,8 @@ const mostriPronti = [
     icon: "2 Protobag.jpg",
     desc: "Mostro Fruttomandra",
     arts: [
-      { img: "IMG_1835.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" }
+      { img: "IMG_1835.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	 {  img: "2 Protobag.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
 {  
@@ -25,7 +27,8 @@ const mostriPronti = [
     icon: "3 Gottbragugo.jpg",
     desc: "Mostro Re dei Frutti",
     arts: [
-      { img: "IMG_1836.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" }
+      { img: "IMG_1836.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	   {  img: "3 Gottbragugo.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
 {  
@@ -34,7 +37,8 @@ const mostriPronti = [
     icon: "4 Frestipox.jpg",
     desc: "Mostro Fuocostrello nano",
     arts: [
-      { img: "IMG_1837.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" }
+      { img: "IMG_1837.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	   {  img: "4 Frestipox.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
 {  
@@ -43,7 +47,8 @@ const mostriPronti = [
     icon: "5 Potifresti.jpg",
     desc: "Mostro Fuocostrello",
     arts: [
-      { img: "IMG_1838.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" }
+      { img: "IMG_1838.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	   {  img: "5 Potifresti.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
 {  
@@ -52,7 +57,8 @@ const mostriPronti = [
     icon: "6 Fatterproni.jpg",
     desc: "Mostro Barone Chimico",
     arts: [
-      { img: "IMG_1839.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" }
+      { img: "IMG_1839.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	   {  img: "6 Fatterproni.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
 {  
@@ -61,7 +67,8 @@ const mostriPronti = [
     icon: "7 Cablatan.jpg",
     desc: "Mostro Cetacquerello",
     arts: [
-      { img: "IMG_1840.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" }
+      { img: "IMG_1840.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	   {  img: "7 Cablatan.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
 {  
@@ -70,7 +77,8 @@ const mostriPronti = [
     icon: "8 Tuddrot.jpg",
     desc: "Mostro Cetacrilico",
     arts: [
-      { img: "IMG_1841.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" }
+      { img: "IMG_1841.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	   {  img: "8 Tuddrot.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
 {  
@@ -79,7 +87,8 @@ const mostriPronti = [
     icon: "9 Cetofresco.jpg",
     desc: "Mostro Sborracolore ",
     arts: [
-      { img: "IMG_1842.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" }
+      { img: "IMG_1842.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	   {  img: "9 Cetofresco.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
 {  
@@ -144,7 +153,8 @@ const mostriPronti = [
     icon: "17 Zalpama.jpg",
     desc: "Mostro Cimice",
     arts: [
-      { img: "IMG_1843.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" }
+      { img: "IMG_1843.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	   {  img: "17 Zalpama.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
 {  
@@ -153,7 +163,8 @@ const mostriPronti = [
     icon: "18 Fetokesco.jpg",
     desc: "Mostro Infiltrato",
     arts: [
-      { img: "IMG_1844.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" }
+      { img: "IMG_1844.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	   {  img: "18 Fetokesco.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
 {  

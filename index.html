@@ -9,8 +9,9 @@
   body { background: #121216; color: #f0f0f5; font-family: sans-serif; padding: 14px; max-width: 1000px; margin: 0 auto; text-align: center; }
   .logo-box { max-width: 400px; height: 90px; margin: 0 auto 20px; border: 2px dashed #e0a96d; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #e0a96d; font-size: 1.5rem; font-weight: bold; }
   select, button { background: #1e1e26; color: #fff; border: 1px solid #444; padding: 10px 15px; border-radius: 8px; margin: 5px; cursor: pointer; }
-   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 12px; margin-top: 25px; }
+   .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; margin-top: 25px; }
   @media screen and (max-width: 768px) { .grid { padding-left: 38px !important; padding-right: 38px !important; grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; } }
+
 
   .card { background: #1e1e26; padding: 10px; border-radius: 12px; border: 1px solid #333; cursor: pointer; }
   .box { position: relative; width: 100%; aspect-ratio: 1/1; border-radius: 8px; overflow: hidden; margin-bottom: 10px; background: #2a2a35; }
@@ -219,17 +220,20 @@ function drawGrid() {
 
 
     const underImg = (done && m.arts[p.idx]) ? m.arts[p.idx].img : m.arts[0].img;
-    c.className = 'card';
+        c.className = 'card';
     c.style.position = 'relative';
+    if (done) c.style.borderColor = '#e0a96d';
     if (hasNew) c.style.borderColor = '#ff4757';
 
     const badgeHtml = hasNew
       ? '<span style="position:absolute; top:-8px; right:-8px; background:#ff4757; color:#fff; font-size:0.75rem; font-weight:bold; padding:3px 8px; border-radius:12px; z-index:10; box-shadow:0 3px 8px rgba(0,0,0,0.6);">+' + diff + ' NEW</span>'
       : '';
 
-    c.innerHTML = badgeHtml + '<div class="box"><img src="' + underImg + '" class="under"><canvas id="cv-' + m.id + '"></canvas></div><b>' + m.name + '</b>';
-    if (done) c.onclick = () => openM(m.id);
+    const nameStyle = done ? 'display:block; padding:4px 0; color:#e0a96d; cursor:pointer;' : 'display:block; padding:4px 0;';
+    c.innerHTML = badgeHtml + '<div class="box"><img src="' + underImg + '" class="under"><canvas id="cv-' + m.id + '"></canvas></div><b style="' + nameStyle + '">' + m.name + '</b>';
+    if (done) c.querySelector('b').onclick = () => openM(m.id);
     g.appendChild(c);
+
     makeScratch(m.id, m.icon, done, p ? p.pts : null);
   });
 }
@@ -238,7 +242,7 @@ function drawGrid() {
 function makeScratch(id, iconUrl, isDone, savedPts) {
   const cv = document.getElementById('cv-' + id), ctx = cv.getContext('2d');
   cv.width = cv.height = 150;
-  if (isDone) cv.style.pointerEvents = 'none';
+ 
   ctx.fillStyle = '#3a3a48'; ctx.fillRect(0, 0, 150, 150);
   const img = new Image();
   img.onload = () => {
@@ -250,15 +254,18 @@ function makeScratch(id, iconUrl, isDone, savedPts) {
   };
   img.src = iconUrl;
 
-    let draw = false, ok = isDone, pts = [], cells = new Set();
+    let draw = false, ok = isDone, pts = savedPts ? [...savedPts] : [], cells = new Set();
   const scratch = (x, y) => {
-    if (ok) return;
     const rx = Math.round(x), ry = Math.round(y);
     const seed = Math.random();
     eraseSpot(ctx, rx, ry, seed);
 
     if (!pts.some(p => Math.hypot(p[0] - rx, p[1] - ry) < 6)) {
       pts.push([rx, ry, Number(seed.toFixed(2))]);
+      if (ok && prog[id]) {
+        prog[id].pts = pts;
+        localStorage.setItem('bProg', JSON.stringify(prog));
+      }
     }
 
     const cx = Math.floor(rx / 15), cy = Math.floor(ry / 15);
@@ -266,21 +273,30 @@ function makeScratch(id, iconUrl, isDone, savedPts) {
 
     if (cells.size >= 82 && !ok) {
       ok = true;
-             prog[id] = { done: true, idx: 0, pts: pts, maxSeenIdx: 0 };
+      prog[id] = { done: true, idx: 0, pts: pts, maxSeenIdx: 0 };
       localStorage.setItem('bProg', JSON.stringify(prog));
-
+      const cardEl = cv.closest('.card');
+           if (cardEl) {
+        cardEl.style.borderColor = '#e0a96d';
+        const titleEl = cardEl.querySelector('b');
+        titleEl.style.color = '#e0a96d';
+        titleEl.style.cursor = 'pointer';
+        titleEl.onclick = () => openM(id);
+      }
 
       openM(id);
     }
   };
 
-
   const pos = e => { const r = cv.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: (t.clientX - r.left) * 150 / r.width, y: (t.clientY - r.top) * 150 / r.height }; };
-  cv.onmousedown = () => draw = true; cv.onmouseup = () => draw = false;
+  cv.onmousedown = () => { draw = true; };
   cv.onmousemove = e => { if (draw) { const p = pos(e); scratch(p.x, p.y); } };
+  window.addEventListener('mouseup', () => { draw = false; });
+
   cv.ontouchstart = e => { draw = true; const p = pos(e); scratch(p.x, p.y); };
-  cv.ontouchend = () => draw = false;
   cv.ontouchmove = e => { e.preventDefault(); if (draw) { const p = pos(e); scratch(p.x, p.y); } };
+  cv.ontouchend = () => { draw = false; };
+
 }
 function eraseSpot(ctx, x, y, seed) {
   ctx.globalCompositeOperation = 'destination-out';
