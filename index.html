@@ -205,7 +205,7 @@ function drawGrid() {
       c.className = 'card';
       c.style.cssText = 'cursor: not-allowed; opacity: 0.65; border: 1px dashed #666; background: #262630;';
       c.title = 'In attesa di illustrazioni!';
-      c.innerHTML = '<div class="box"><img src="' + m.icon + '" class="under" style="filter: grayscale(100%) brightness(135%) contrast(85%);"></div><b>' + m.name + '</b>';
+            c.innerHTML = '<div class="box"><img src="' + m.icon + '" loading="lazy" class="under" style="filter: grayscale(100%) brightness(135%) contrast(85%);"></div><b>' + m.name + '</b>';
       g.appendChild(c);
       return;
     }
@@ -230,7 +230,7 @@ function drawGrid() {
       : '';
 
     const nameStyle = done ? 'display:block; padding:4px 0; color:#e0a96d; cursor:pointer;' : 'display:block; padding:4px 0;';
-    c.innerHTML = badgeHtml + '<div class="box"><img src="' + underImg + '" class="under"><canvas id="cv-' + m.id + '"></canvas></div><b style="' + nameStyle + '">' + m.name + '</b>';
+        c.innerHTML = badgeHtml + '<div class="box"><img src="' + underImg + '" loading="lazy" class="under"><canvas id="cv-' + m.id + '"></canvas></div><b style="' + nameStyle + '">' + m.name + '</b>';
     if (done) c.querySelector('b').onclick = () => openM(m.id);
     g.appendChild(c);
 
