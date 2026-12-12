@@ -43,7 +43,7 @@ const mostriPronti = [
   },
 {  
    id: "m5",
-    name: "005 - Frestipox",
+    name: "005 - Potifresti",
     icon: "5 Potifresti.jpg",
     desc: "Mostro Fuocostrello",
     arts: [
