@@ -4,6 +4,9 @@ const mostriPronti = [
     id: "m1",
     name: "001 - Gotobrop",
     icon: "1 Gotobrop.jpg",
+	 type: "Naturale",
+  height: "0.60 m",
+  weight: "7.8 kg",
     desc: "Mostro Fruttolotl",
     arts: [
       {  img: "IMG_1834.jpeg",  artist: "popc.horn",  bio: "",  link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ=="  },
@@ -15,6 +18,9 @@ const mostriPronti = [
     id: "m2",
     name: "002 - Protobag",
     icon: "2 Protobag.jpg",
+	 type: "Naturale",
+  height: "1.15 m",
+  weight: "30,8 kg",
     desc: "Mostro Fruttomandra",
     arts: [
       { img: "IMG_1835.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
@@ -25,6 +31,9 @@ const mostriPronti = [
    id: "m3",
     name: "003 - Gottbragugo",
     icon: "3 Gottbragugo.jpg",
+	 type: "Naturale / Drago",
+  height: "2.35 m",
+  weight: "195.8 kg",
     desc: "Mostro Re dei Frutti",
     arts: [
       { img: "IMG_1836.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
@@ -35,6 +44,9 @@ const mostriPronti = [
    id: "m4",
     name: "004 - Frestipox",
     icon: "4 Frestipox.jpg",
+	 type: "Fiamma",
+  height: "0.55 m",
+  weight: "9.5 kg",
     desc: "Mostro Fuocostrello nano",
     arts: [
       { img: "IMG_1837.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
@@ -45,6 +57,9 @@ const mostriPronti = [
    id: "m5",
     name: "005 - Potifresti",
     icon: "5 Potifresti.jpg",
+	 type: "Fiamma",
+  height: "1.20 m",
+  weight: "19.0 kg",
     desc: "Mostro Fuocostrello",
     arts: [
       { img: "IMG_1838.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
@@ -55,6 +70,9 @@ const mostriPronti = [
    id: "m6",
     name: "006 - Fatterproni",
     icon: "6 Fatterproni.jpg",
+	 type: "Fiamma / Spettrale",
+  height: "1.65 m",
+  weight: "54.0 kg",
     desc: "Mostro Barone Chimico",
     arts: [
       { img: "IMG_1839.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
@@ -65,6 +83,9 @@ const mostriPronti = [
    id: "m7",
     name: "007 - Cablatan",
     icon: "7 Cablatan.jpg",
+	 type: "Marino",
+  height: "0.65 m",
+  weight: "16.8 kg",
     desc: "Mostro Cetacquerello",
     arts: [
       { img: "IMG_1840.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
@@ -75,6 +96,9 @@ const mostriPronti = [
    id: "m8",
     name: "008 - Tuddrot",
     icon: "8 Tuddrot.jpg",
+	 type: "Marino",
+  height: "1.35 m",
+  weight: "68.0 kg",
     desc: "Mostro Cetacrilico",
     arts: [
       { img: "IMG_1841.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
@@ -85,6 +109,9 @@ const mostriPronti = [
    id: "m9",
     name: "009 - Cetofresco",
     icon: "9 Cetofresco.jpg",
+	 type: "Marino / Fantasia",
+  height: "2.65 m",
+  weight: "295.0 kg",
     desc: "Mostro Sborracolore ",
     arts: [
       { img: "IMG_1842.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
@@ -109,22 +136,40 @@ const mostriPronti = [
    id: "m12",
     name: "012 - Quop",
     icon: "12 Quop.jpg",
+	 type: "Aria",
+  height: "0.45 m",
+  weight: "1.8 kg",
     desc: "Mostro Mascotte",
-    arts: []
+    arts: [
+	 { img: "IMG_1847.jpeg", artist: "popc.horn", bio: "Mostro creato artificialmente nelle Gravier Industries, casa specializzata nel settore dei giocattoli. Prima versione del modello, fatta in legno, è ideata con l'intento di raggiungere il massimo livello di aereodinamicità possibile per un giocattolo.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	 {  img: "12 Quop.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
+	]
   },
 {  
    id: "m13",
     name: "013 - Chop",
     icon: "13 Chop.jpg",
+	 type: "Aria",
+  height: "0.85 m",
+  weight: "38.5 kg",
     desc: "Mostro Mascotte",
-    arts: []
+    arts: [
+	 { img: "IMG_1848.jpeg", artist: "popc.horn", bio: "Mostro creato artificialmente nelle Gravier Industries, casa specializzata nel settore dei giocattoli. Seconda versione del modello. Vista la fragilità del primo modello, viene ideata una versione peluche in grado di assorbire meglio i colpi, ciò però ha comportato alla totale incapacità della creatura al volo.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	 {  img: "13 Chop.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
+	]
   },
 {  
    id: "m14",
     name: "014 - Chopoquop",
     icon: "14 Chopoquop.jpg",
+	 type: "Aria",
+  height: "1.70 m",
+  weight: "148.0 kg",
     desc: "Mostro Mascotte",
-    arts: []
+    arts: [
+	 { img: "IMG_1849.jpeg", artist: "popc.horn", bio: "Mostro creato artificialmente nelle Gravier Industries, casa specializzata nel settore dei giocattoli. Versione definitiva del modello. Grazie al corpo metallico la sua resistenza è aumentata notevolmente e, nonostante l'incremento sostanziale del peso, riesce a sovrastare i nemici nel combattimento aereo grazie alle gambe robotiche che gli permettono di regolare la propria altezza a piacimento. Ciò lo rende il connubio perfetto tra gli elementi contraddistintivi delle sue preevoluzioni.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	 {  img: "14 Chopoquop.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
+	]
   },
 {  
    id: "m15",
@@ -151,6 +196,9 @@ const mostriPronti = [
    id: "m18",
     name: "018 - Zalpama",
     icon: "17 Zalpama.jpg",
+	 type: "Insetto",
+  height: "0.30 m",
+  weight: "2.4 kg",
     desc: "Mostro Cimice",
     arts: [
       { img: "IMG_1843.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
@@ -161,6 +209,9 @@ const mostriPronti = [
    id: "m19",
     name: "019 - Fetokesco",
     icon: "18 Fetokesco.jpg",
+	 type: "Insetto",
+  height: "1.65 m",
+  weight: "9.8 kg",
     desc: "Mostro Infiltrato",
     arts: [
       { img: "IMG_1844.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
