@@ -98,7 +98,22 @@
       gap: 10px;
     }
   }
-
+  html, body { max-width: 100%; overflow-x: hidden; }
+  @media screen and (max-width: 768px) {
+    .detail-box, #detailView > div {
+      flex-direction: column !important;
+      align-items: center !important;
+    }
+    .deck {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 320px !important;
+      margin: 0 auto 16px auto !important;
+    }
+    .info {
+      width: 100% !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -323,6 +338,7 @@ function eraseSpot(ctx, x, y, seed) {
   }
 }
 function openM(id) {
+  window.scrollTo({ top: 0, behavior: 'instant' });
   curM = data.find(m => m.id === id);
   curI = (prog[id] && prog[id].idx < curM.arts.length) ? prog[id].idx : 0;
   document.getElementById('mName').textContent = curM.name;
