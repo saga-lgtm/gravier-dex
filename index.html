@@ -25,7 +25,7 @@
   .pack { display: flex; gap: 25px; background: #1e1e26; padding: 20px; border-radius: 14px; margin-top: 20px; text-align: left; }
   .deck { flex: 1.2; text-align: center; overflow: hidden; }
     .deck-stage { height: 450px; display: flex; align-items: center; justify-content: center; padding: 10px; }
-  @media screen and (max-width: 768px) { .pack { flex-direction: column !important; align-items: center !important; padding: 14px !important; box-sizing: border-box !important; } .deck { width: 100% !important; min-width: 0 !important; max-width: 310px !important; margin: 0 auto 16px auto !important; display: flex !important; flex-direction: column !important; align-items: center !important; box-sizing: border-box !important; } .deck-stage { width: 100% !important; height: auto !important; min-height: auto !important; padding: 0 !important; box-sizing: border-box !important; } #artImg { max-width: 100% !important; margin: 0 auto !important; display: block !important; box-sizing: border-box !important; } .info { width: 100% !important; box-sizing: border-box !important; } }
+   @media screen and (max-width: 768px) { .pack { flex-direction: column !important; align-items: center !important; padding: 14px !important; box-sizing: border-box !important; } .deck { width: 100% !important; min-width: 0 !important; max-width: 310px !important; margin: 0 auto 16px auto !important; display: flex !important; flex-direction: column !important; align-items: center !important; box-sizing: border-box !important; } .deck-stage { width: 100% !important; height: auto !important; min-height: auto !important; padding: 0 !important; box-sizing: border-box !important; } #artImg { max-width: 100% !important; margin: 0 auto !important; display: block !important; box-sizing: border-box !important; } .info { width: 100% !important; box-sizing: border-box !important; } #mStats { grid-template-columns: repeat(3, 1fr) !important; } #mType { white-space: normal !important; } }
   #artImg {
     max-width: 100%; max-height: 450px; width: auto; height: auto;
     border: 3px solid #e0a96d; border-radius: 12px; cursor: pointer;
@@ -155,10 +155,10 @@
         <h2 id="aName" style="color:#e0a96d; margin:4px 0 14px; font-size: 1.5rem;"></h2>
 
         <!-- Tabella Dati Tecnici (Tipo / Altezza / Peso) -->
-        <div id="mStats" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: rgba(18, 18, 22, 0.6); border: 1px dashed #444; border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; font-size: 0.85rem;">
-          <div><span style="color:#888; display:block; font-size:0.7rem;">TIPO</span><strong id="mType" style="color:#5dade2;">—</strong></div>
-          <div><span style="color:#888; display:block; font-size:0.7rem;">ALTEZZA</span><strong id="mHeight" style="color:#f0f0f5;">—</strong></div>
-          <div><span style="color:#888; display:block; font-size:0.7rem;">PESO</span><strong id="mWeight" style="color:#f0f0f5;">—</strong></div>
+                <div id="mStats" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; background: rgba(18, 18, 22, 0.6); border: 1px dashed #444; border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; font-size: 0.85rem;">
+          <div><span style="color:#888; display:block; font-size:0.7rem;">TIPO</span><strong id="mType" style="color:#5dade2; white-space:nowrap;">—</strong></div>
+          <div><span style="color:#888; display:block; font-size:0.7rem;">ALTEZZA</span><strong id="mHeight" style="color:#f0f0f5; white-space:nowrap;">—</strong></div>
+          <div><span style="color:#888; display:block; font-size:0.7rem;">PESO</span><strong id="mWeight" style="color:#f0f0f5; white-space:nowrap;">—</strong></div>
         </div>
 
         <small style="color:#888; letter-spacing: 1px;">NOTE DI RICERCA</small>
