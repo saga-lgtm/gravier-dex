@@ -9,7 +9,7 @@ const mostriPronti = [
   weight: "7.8 kg",
     desc: "Mostro Fruttolotl",
     arts: [
-      {  img: "IMG_1834.jpeg",  artist: "popc.horn",  bio: "",  link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ=="  },
+      {  img: "IMG_1834.jpeg",  artist: "popc.horn",  bio: "Incapaci di respirare normalmente, i Gotobrop sintetizzano ossigeno nel corpo grazie a luce solare e acqua. Di notte invece diventano meno attivi per assorbirlo dall'aria. I minuscoli semi neri sulla pelle fungono da pori respiratori, mentre i deboli polmoni rilasciano i gas in sbuffi di vapore.",  link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ=="  },
 	  {  img: "1 Gotobrop.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
@@ -23,7 +23,7 @@ const mostriPronti = [
   weight: "30,8 kg",
     desc: "Mostro Fruttomandra",
     arts: [
-      { img: "IMG_1835.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+      { img: "IMG_1835.jpeg", artist: "popc.horn", bio: "La sua coda è un organo pulsante che ne regola l'umore: quando il battito accelera troppo, il corpo si surriscalda rendendolo estremamente aggressivo. Poco dopo secerne un liquido refrigerante che lo raffredda e ne stabilizza il comportamento.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
 	 {  img: "2 Protobag.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
@@ -36,7 +36,7 @@ const mostriPronti = [
   weight: "195.8 kg",
     desc: "Mostro Re dei Frutti",
     arts: [
-      { img: "IMG_1836.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+      { img: "IMG_1836.jpeg", artist: "popc.horn", bio: "Più si nutre, più il frutto sulla sua coda cresce di volume, alimentando una spaventosa energia draconica. Accecato da un'ingordigia insaziabile, non distingue più ciò che inghiotte e finisce per divorare persino la sua stessa progenie.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
 	   {  img: "3 Gottbragugo.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
@@ -49,7 +49,7 @@ const mostriPronti = [
   weight: "9.5 kg",
     desc: "Mostro Fuocostrello nano",
     arts: [
-      { img: "IMG_1837.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+      { img: "IMG_1837.jpeg", artist: "popc.horn", bio: "Trascorre quasi tutta la giornata appeso a testa in giù dormendo. Quando gli adulti fanno ritorno con le prede, la fiamma blu sulla sua testa si ravviva per assorbirne l'energia vitale e nutrirlo.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
 	   {  img: "4 Frestipox.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
@@ -62,7 +62,7 @@ const mostriPronti = [
   weight: "19.0 kg",
     desc: "Mostro Fuocostrello",
     arts: [
-      { img: "IMG_1838.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+      { img: "IMG_1838.jpeg", artist: "popc.horn", bio: "I Potifresti hanno sviluppato un corpo agile da rapace che permette loro di spingersi ben oltre il proprio habitat. Molto dispettosi, saccheggiano le zone abitate e le contaminano con fuochi chimici che sprigionano un tanfo insopportabile.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
 	   {  img: "5 Potifresti.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
@@ -75,7 +75,7 @@ const mostriPronti = [
   weight: "54.0 kg",
     desc: "Mostro Barone Chimico",
     arts: [
-      { img: "IMG_1839.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+      { img: "IMG_1855.jpeg", artist: "popc.horn", bio: "Le ali dei Fatterproni sono impregnate di sostanze chimiche altamente infiammabili. Se un intruso varca il loro territorio, le innescano avvolgendosi in fiamme spettrali che ne ingigantiscono la sagoma per metterlo in fuga.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
 	   {  img: "6 Fatterproni.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
@@ -88,7 +88,7 @@ const mostriPronti = [
   weight: "16.8 kg",
     desc: "Mostro Cetacquerello",
     arts: [
-      { img: "IMG_1840.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+      { img: "IMG_1840.jpeg", artist: "popc.horn", bio: "Ogni volta che prova gioia scodinzola con la sua coda a pennello, spruzzando colore ovunque e creando vivaci opere astratte. Più è entusiasta, più le tonalità dei suoi dipinti diventano brillanti.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
 	   {  img: "7 Cablatan.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
@@ -101,7 +101,7 @@ const mostriPronti = [
   weight: "68.0 kg",
     desc: "Mostro Cetacrilico",
     arts: [
-      { img: "IMG_1841.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+      { img: "IMG_1841.jpeg", artist: "popc.horn", bio: "Con la trasformazione delle zampe in pinne, i Tuddrot diventano goffi sulla terraferma e riescono a muoversi solo saltellando. La scarsa attività fisica li rende molto pigri, portandoli ad accumulare uno spesso strato di grasso.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
 	   {  img: "8 Tuddrot.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
@@ -114,7 +114,7 @@ const mostriPronti = [
   weight: "295.0 kg",
     desc: "Mostro Sborracolore ",
     arts: [
-      { img: "IMG_1842.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+      { img: "IMG_1842.jpeg", artist: "popc.horn", bio: "La sua pelle è completamente rivestita di colore vivo. Dai pori sulla pancia secerne un pigmento più fluido che si distende nell'aria come un mare, permettendogli di nuotare liberamente nel cielo.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
 	   {  img: "9 Cetofresco.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
@@ -122,15 +122,27 @@ const mostriPronti = [
    id: "m10",
     name: "010 - Sastruno",
     icon: "10 Sastruno.jpg",
-    desc: "Descrizione del secondo mostro...",
-    arts: []
+	 type: "Gelo",
+	 height: "0.40 m",
+  weight: "5.2 kg",
+    desc: "Mostro Coniglio delle Nevi",
+    arts: [
+	{ img: "IMG_1850.jpeg", artist: "popc.horn", bio: "La folta pelliccia che gli cresce sul capo ha reso questo coniglio molto ricercato per confezionare capi morbidissimi. Esportato per questo dal suo habitat tipicamente innevato, oggi vive comunemente accanto a centri abitati.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	 {  img: "10 Sastruno.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
+	]
   },
 {  
    id: "m11",
     name: "011 - Lemoringo",
     icon: "11 Lemoringo.jpg",
-    desc: "Descrizione del secondo mostro...",
-    arts: []
+	 type: "Gelo",
+		 height: "1.35 m",
+  weight: "34.2 kg",
+    desc: "Mostro Furry delle Nevi",
+    arts: [
+	{ img: "IMG_1851.jpeg", artist: "popc.horn", bio: "La popolazione dei Lemoringo risiede quasi interamente nelle zone selvagge d'origine. Per i Sastruno importati nei centri abitati, riuscire a evolversi è un evento rarissimo.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	 {  img: "11 Lemoringo.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
+	]
   },
 {  
    id: "m12",
@@ -154,7 +166,7 @@ const mostriPronti = [
   weight: "38.5 kg",
     desc: "Mostro Mascotte",
     arts: [
-	 { img: "IMG_1848.jpeg", artist: "popc.horn", bio: "Mostro creato artificialmente nelle Gravier Industries, casa specializzata nel settore dei giocattoli. Seconda versione del modello. Vista la fragilità del primo modello, viene ideata una versione peluche in grado di assorbire meglio i colpi, ciò però ha comportato alla totale incapacità della creatura al volo.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	 { img: "IMG_1848.jpeg", artist: "popc.horn", bio: "Seconda versione del modello. Vista la fragilità del primo modello, viene ideata una versione peluche in grado di assorbire meglio i colpi, ciò però ha comportato alla totale incapacità della creatura al volo.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
 	 {  img: "13 Chop.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
 	]
   },
@@ -167,7 +179,7 @@ const mostriPronti = [
   weight: "148.0 kg",
     desc: "Mostro Mascotte",
     arts: [
-	 { img: "IMG_1849.jpeg", artist: "popc.horn", bio: "Mostro creato artificialmente nelle Gravier Industries, casa specializzata nel settore dei giocattoli. Versione definitiva del modello. Grazie al corpo metallico la sua resistenza è aumentata notevolmente e, nonostante l'incremento sostanziale del peso, riesce a sovrastare i nemici nel combattimento aereo grazie alle gambe robotiche che gli permettono di regolare la propria altezza a piacimento. Ciò lo rende il connubio perfetto tra gli elementi contraddistintivi delle sue preevoluzioni.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	 { img: "IMG_1849.jpeg", artist: "popc.horn", bio: "Versione definitiva del modello. Grazie al corpo metallico la sua resistenza è aumentata notevolmente e, nonostante l'incremento sostanziale del peso, riesce a sovrastare i nemici nel combattimento aereo grazie alle gambe robotiche in grado di regolarte la propria altezza a piacimento. Ciò lo rende il connubio perfetto tra gli elementi contraddistintivi delle sue preevoluzioni.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
 	 {  img: "14 Chopoquop.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
 	]
   },
@@ -175,22 +187,40 @@ const mostriPronti = [
    id: "m15",
     name: "015 - Wyrco",
     icon: "15 Wyrco.jpg",
-    desc: "Descrizione del secondo mostro...",
-    arts: []
+	 type: "Insetto",
+		 height: "0.45 m",
+  weight: "6.8 kg",
+    desc: "Mostro Larva delle Dune",
+    arts: [
+	{ img: "IMG_1852.jpeg", artist: "popc.horn", bio: "Non essendo ancora in grado di scavare sottoterra come gli adulti, questa larva del deserto possiede una speciale composizione corporea che mantiene bassa la sua temperatura e la protegge dal caldo in superficie.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	 {  img: "15 Wyrco.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
+	]
   },
 {  
    id: "m16",
     name: "016 - Merywma",
     icon: "16 Merywma.jpg",
-    desc: "Descrizione del secondo mostro...",
-    arts: []
+	type: "Insetto",
+		 height: "1.40 m",
+  weight: "60.2 kg",
+    desc: "Mostro Verme delle Dune",
+    arts: [
+	{ img: "IMG_1853.jpeg", artist: "popc.horn", bio: "Dotati di robuste fauci a forma di pala, i Meriwma abbandonano la superficie per vivere nel sottosuolo. Ruotando su sé stessi trasformano il corpo in una potente trivella, scavando gallerie a grande velocità.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	{  img: "16 Merywma.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
+	]
   },
 {  
    id: "m17",
     name: "017 - Zywumma",
     icon: "17 Zywumma.jpg",
-    desc: "Descrizione del secondo mostro...",
-    arts: []
+	type: "Insetto",
+		 height: "6.50 m",
+  weight: "420.0 kg",
+    desc: "Mostro Graboid Regina",
+    arts: [
+	{ img: "IMG_1854.jpeg", artist: "popc.horn", bio: "Le gallerie sotterranee scavate dagli Zywumma sono talmente vaste da aver provocato il crollo delle città desertiche soprastanti.  In passato gli umani provarono a cacciarli per proteggere gli insediamenti, scatenando tuttavia una furia che spazzò via intere civiltà.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	{  img: "17 Zywumma.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
+	]
   },
 {  
    id: "m18",
@@ -201,7 +231,7 @@ const mostriPronti = [
   weight: "2.4 kg",
     desc: "Mostro Cimice",
     arts: [
-      { img: "IMG_1843.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+      { img: "IMG_1843.jpeg", artist: "popc.horn", bio: "Gli Zalpama sono piccoli insetti che si aggrappano alla schiena delle persone fingendosi dei semplici cappucci. Durante questa silenziosa convivenza parassitaria, osservano e studiano attentamente il comportamento umano.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
 	   {  img: "17 Zalpama.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
@@ -214,7 +244,7 @@ const mostriPronti = [
   weight: "9.8 kg",
     desc: "Mostro Infiltrato",
     arts: [
-      { img: "IMG_1844.jpeg", artist: "popc.horn", bio: "Note...", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+      { img: "IMG_1844.jpeg", artist: "popc.horn", bio: "Dopo aver studiato a fondo il comportamento umano, tre Zalpama si uniscono sotto un'unica cappa per infiltrarsi nella società. La prossima volta che incrocerai uno sconosciuto, saprai distinguere un umano da un Fetokesco?", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
 	   {  img: "18 Fetokesco.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
     ]
   },
@@ -222,8 +252,14 @@ const mostriPronti = [
    id: "m20",
     name: "020 - Ebbaluna",
     icon: "19 Ebbaluna.jpg",
-    desc: "Descrizione del secondo mostro...",
-    arts: []
+	 type: "Naturale",
+  height: "2.10 m",
+  weight: "215.8 kg",
+    desc: "Mostro Guardiano della Natura",
+    arts: [
+	 { img: "IMG_1856.jpeg", artist: "popc.horn", bio: "Nonostante l'imponente stazza, si mimetizza alla perfezione tra gli alberi grazie alle ramificazioni sul corpo e al pelo simile a fitto fogliame. Veglia silenzioso sulla foresta, proteggendo la natura di cui è guardiano.", link: "https://www.instagram.com/pop.chorn?stkn=MTdhcThvcTQzMHRtaQ==" },
+	 {  img: "19 Ebbaluna.jpg",  artist: "Gravier",  bio: "",  link: "https://www.youtube.com/@Gravier."  }
+	]
   },
 {  
    id: "m21",
